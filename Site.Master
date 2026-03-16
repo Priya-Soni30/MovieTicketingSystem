@@ -1,0 +1,122 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="MovieTicketingSystem.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title><%: Page.Title %> - Movie Ticketing System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #e9edf3;
+            color: #1f2937;
+        }
+
+        .topbar {
+            background: #18233a;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            padding: 0 18px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+        }
+
+        .brand {
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-right: 28px;
+            white-space: nowrap;
+        }
+
+        .menu {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            color: #d7dce7;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .menu a:hover {
+            color: #ffffff;
+        }
+
+        .page-wrap {
+            padding: 14px 18px 24px 18px;
+        }
+
+        .footer-space {
+            height: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                height: auto;
+                padding: 12px 16px;
+            }
+
+            .brand {
+                margin-bottom: 10px;
+                margin-right: 0;
+            }
+
+            .menu {
+                gap: 12px 16px;
+            }
+        }
+    </style>
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form runat="server">
+        <div class="topbar">
+            <a class="brand" href="Dashboard.aspx">Movie Ticketing System</a>
+
+            <div class="menu">
+                <a href="Dashboard.aspx">Dashboard</a>
+<a href="UserDetails.aspx">User</a>
+<a href="TheaterCityDetails.aspx">TheaterCity</a>
+<a href="ShowDetails.aspx">Show</a>
+<a href="MovieDetails.aspx">Movie</a>
+<a href="TicketDetails.aspx">Ticket</a>
+<a href="MovieGenreDetails.aspx">MovieGenre</a>
+<a href="ShowMovieHall.aspx">ShowMovieHall</a>
+<a href="PricingPriceTypeShow.aspx">PricingPriceTypeShow</a>
+            </div>
+        </div>
+
+        <div class="page-wrap">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+
+        <div class="footer-space"></div>
+    </form>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/jquery") %>
+        <%: Scripts.Render("~/bundles/bootstrap") %>
+    </asp:PlaceHolder>
+</body>
+</html>
