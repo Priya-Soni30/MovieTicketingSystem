@@ -1,244 +1,336 @@
 ﻿<%@ Page Title="User Details" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="UserDetails.aspx.cs" Inherits="MovieTicketingSystem.UserDetails" %>
 
-<asp:Content ID="HeadUser" ContentPlaceHolderID="HeadContent" runat="server">
+<asp:Content ID="HeadUserDetails" ContentPlaceHolderID="HeadContent" runat="server">
     <style>
-<style>
-.form-card,
-.grid-card {
-    background: rgba(255,255,255,0.72);
-    border: 1px solid rgba(15,23,42,0.06);
-    border-radius: 14px;
-    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
-    padding: 8px 12px;
-    margin-bottom: 12px;
-    backdrop-filter: blur(6px);
-}
+        body {
+            background: #eef1f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
 
-.section-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0 0 6px 0;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 3px;
-    color: #243047;
-    text-transform: uppercase;
-}
+        .page-wrap {
+            padding: 8px 12px 4px 12px;
+        }
 
-.section-title::before {
-    content: "";
-    width: 5px;
-    height: 24px;
-    border-radius: 10px;
-    background: #243047;
-    display: inline-block;
-}
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 2px 0 8px 0;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: #27314a;
+            text-transform: uppercase;
+        }
 
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    margin-bottom: 4px;
-}
+        .section-title::before {
+            content: "";
+            width: 5px;
+            height: 26px;
+            border-radius: 6px;
+            background: #27314a;
+            display: inline-block;
+        }
 
-.form-group label {
-    display: block;
-    font-size: 11px;
-    font-weight: 700;
-    color: #344054;
-    margin-bottom: 4px;
-}
+        .card-box {
+            background: #f7f7f9;
+            border-radius: 20px;
+            padding: 12px 14px 10px 14px;
+            margin-bottom: 10px;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.03);
+        }
 
-.form-control {
-    width: 100%;
-    height: 32px;
-    border: 1px solid #d8dee8;
-    border-radius: 9px;
-    padding: 6px 10px;
-    font-size: 12px;
-    color: #1f2937;
-    background: #fbfcfe;
-    outline: none;
-    transition: all 0.2s ease;
-}
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            align-items: end;
+        }
 
-.form-control:focus {
-    border-color: #7aa2ff;
-    background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(122, 162, 255, 0.12);
-}
+        .field-group {
+            display: flex;
+            flex-direction: column;
+        }
 
-.btn-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: 2px;
-}
+        .field-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #1f273d;
+            margin-bottom: 5px;
+        }
 
-.btn-custom {
-    border: none;
-    min-width: 82px;
-    height: 32px;
-    padding: 0 14px;
-    border-radius: 9px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #ffffff;
-    cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
-    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
-}
+        .input-box {
+            width: 100%;
+            height: 34px;
+            border: 1px solid #d5dbe7;
+            border-radius: 14px;
+            padding: 0 10px;
+            font-size: 12px;
+            background: #fff;
+            outline: none;
+        }
 
-.btn-custom:hover {
-    transform: translateY(-1px);
-    opacity: 0.96;
-}
+        .input-box:focus {
+            border-color: #6d87f5;
+            box-shadow: 0 0 0 2px rgba(109,135,245,0.10);
+        }
 
-.btn-add {
-    background: linear-gradient(135deg, #34c759, #28a745);
-}
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
 
-.btn-update {
-    background: linear-gradient(135deg, #5b8def, #3b82f6);
-}
+        .main-btn {
+            min-width: 104px;
+            height: 34px;
+            border: none;
+            border-radius: 13px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.07);
+        }
 
-.btn-delete {
-    background: linear-gradient(135deg, #ff5a5f, #ef4444);
-}
+        .main-btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.96;
+        }
 
-.btn-clear {
-    background: linear-gradient(135deg, #7b8190, #6b7280);
-}
+        .btn-add {
+            background: linear-gradient(135deg, #64b52d, #74c928);
+        }
 
-.message-label {
-    display: inline-block;
-    margin-top: 8px;
-    font-size: 12px;
-    font-weight: 700;
-}
+        .btn-update {
+            background: linear-gradient(135deg, #6f7ff1, #5c78f4);
+        }
 
-.grid-wrap {
-    overflow-x: auto;
-    border-radius: 12px;
-}
+        .btn-clear {
+            background: linear-gradient(135deg, #7b8398, #6c7388);
+        }
 
-.custom-grid {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    overflow: hidden;
-    background: #ffffff;
-    border-radius: 12px;
-}
+        .message-label {
+            display: block;
+            margin-top: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #c0392b;
+        }
 
-.custom-grid th {
-    background: #18233a;
-    color: #ffffff;
-    padding: 5px 12px;
-    text-align: left;
-    font-size: 12px;
-    font-weight: 700;
-    border-right: 1px solid rgba(255,255,255,0.12);
-}
+        /* USER LIST AREA - MORE ATTRACTIVE + VERY COMPACT */
+        .list-card {
+            background: linear-gradient(180deg, #f8f9fc 0%, #f4f6fa 100%);
+            border-radius: 22px;
+            padding: 10px 12px 12px 12px;
+            margin-bottom: 6px;
+            box-shadow: inset 0 0 0 1px rgba(28, 39, 74, 0.04);
+        }
 
-.custom-grid th:last-child {
-    border-right: none;
-}
+        .grid-wrap {
+            overflow: hidden;
+            border-radius: 18px;
+            box-shadow: 0 4px 14px rgba(32, 42, 74, 0.05);
+        }
 
-.custom-grid td {
-    padding: 8px 14px;
-    font-size: 12px;
-    color: #1f2937;
-    border-bottom: 1px solid #edf1f5;
-}
+        .custom-grid {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            table-layout: fixed;
+        }
 
-.custom-grid tr:nth-child(even) td {
-    background: #fbfcfe;
-}
+        .custom-grid th {
+            background: linear-gradient(135deg, #202a4a, #26345e);
+            color: #fff;
+            text-align: left;
+            padding: 9px 12px;
+            font-size: 11px;
+            font-weight: 800;
+            border-right: 1px solid rgba(255,255,255,0.08);
+            white-space: nowrap;
+        }
 
-.custom-grid tr:hover td {
-    background: #f3f7ff;
-}
+        .custom-grid th:first-child {
+            border-top-left-radius: 18px;
+        }
 
-.select-link,
-.custom-grid a {
-    color: #3b82f6;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 12px;
-}
+        .custom-grid th:last-child {
+            border-top-right-radius: 18px;
+            border-right: none;
+        }
 
-.select-link:hover,
-.custom-grid a:hover {
-    text-decoration: underline;
-}
+        .custom-grid td {
+            background: #fbfbfd;
+            color: #2c3448;
+            padding: 7px 12px;
+            font-size: 11px;
+            border-top: 1px solid #e6eaf2;
+            border-right: 1px solid #e6eaf2;
+            vertical-align: middle;
+            line-height: 1.15;
+        }
 
-@media (max-width: 900px) {
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
+        .custom-grid tr:nth-child(even) td {
+            background: #f6f8fc;
+        }
 
-   .button-row {
-    display: flex;
-    gap: 10px;
-    margin-top: 18px;   
-    margin-bottom: 8px;
-}
+        .custom-grid td:last-child {
+            border-right: none;
+        }
 
-    .btn-custom {
-        min-width: 74px;
-        height: 34px;
-    }
-}
-</style>
+        .custom-grid th:nth-child(1),
+        .custom-grid td:nth-child(1) {
+            width: 14%;
+        }
+
+        .custom-grid th:nth-child(2),
+        .custom-grid td:nth-child(2) {
+            width: 24%;
+        }
+
+        .custom-grid th:nth-child(3),
+        .custom-grid td:nth-child(3) {
+            width: 36%;
+        }
+
+        .custom-grid th:nth-child(4),
+        .custom-grid td:nth-child(4) {
+            width: 26%;
+        }
+
+        .grid-action-wrap {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            justify-content: flex-start;
+            flex-wrap: nowrap;
+        }
+
+        .grid-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 58px;
+            height: 24px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 800;
+            text-decoration: none;
+            color: #fff !important;
+            border: none;
+            cursor: pointer;
+            padding: 0 8px;
+            transition: 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+        }
+
+        .grid-btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.95;
+            text-decoration: none;
+        }
+
+        .grid-btn-select {
+            background: linear-gradient(135deg, #5f79ff, #7c93ff);
+        }
+
+        .grid-btn-delete {
+            background: linear-gradient(135deg, #df4a4a, #f26767);
+        }
+
+        @media (max-width: 900px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-action-wrap {
+                flex-wrap: wrap;
+            }
+
+            .main-btn {
+                min-width: 96px;
+            }
+        }
     </style>
 </asp:Content>
 
-<asp:Content ID="MainUser" ContentPlaceHolderID="MainContent" runat="server">
+<asp:Content ID="MainUserDetails" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="page-wrap">
 
-    <div class="section-title">User Details</div>
+        <div class="section-title">User Details</div>
 
-    <div class="form-card">
-        <div class="form-grid">
-            <div class="form-group">
-                <label>UserID</label>
-                <asp:TextBox ID="txtUserID" runat="server" CssClass="form-control"></asp:TextBox>
+        <div class="card-box">
+            <div class="form-row">
+                <div class="field-group">
+                    <label class="field-label">UserID</label>
+                    <asp:TextBox ID="txtUserID" runat="server" CssClass="input-box"></asp:TextBox>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Username</label>
+                    <asp:TextBox ID="txtUsername" runat="server" CssClass="input-box"></asp:TextBox>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">UserAddress</label>
+                    <asp:TextBox ID="txtUserAddress" runat="server" CssClass="input-box"></asp:TextBox>
+                </div>
             </div>
 
-            <div class="form-group">
-                <label>Username</label>
-                <asp:TextBox ID="txtUsername" runat="server" CssClass="form-control"></asp:TextBox>
+            <div class="btn-row">
+                <asp:Button ID="btnAdd" runat="server" Text="Add" CssClass="main-btn btn-add" OnClick="btnAdd_Click" />
+                <asp:Button ID="btnUpdate" runat="server" Text="Update" CssClass="main-btn btn-update" OnClick="btnUpdate_Click" />
+                <asp:Button ID="btnClear" runat="server" Text="Clear" CssClass="main-btn btn-clear" OnClick="btnClear_Click" CausesValidation="false" />
             </div>
 
-            <div class="form-group">
-                <label>UserAddress</label>
-                <asp:TextBox ID="txtUserAddress" runat="server" CssClass="form-control"></asp:TextBox>
-            </div>
+            <asp:Label ID="lblMessage" runat="server" CssClass="message-label"></asp:Label>
         </div>
 
-        <div class="btn-row">
-            <asp:Button ID="btnAdd" runat="server" Text="Add" CssClass="btn-custom btn-add" OnClick="btnAdd_Click" />
-            <asp:Button ID="btnUpdate" runat="server" Text="Update" CssClass="btn-custom btn-update" OnClick="btnUpdate_Click" />
-            <asp:Button ID="btnDelete" runat="server" Text="Delete" CssClass="btn-custom btn-delete" OnClick="btnDelete_Click" />
-            <asp:Button ID="btnClear" runat="server" Text="Clear" CssClass="btn-custom btn-clear" OnClick="btnClear_Click" />
-        </div>
-
-        <asp:Label ID="lblMessage" runat="server" CssClass="message-label"></asp:Label>
-    </div>
-
-    <div class="grid-card">
         <div class="section-title">User List</div>
-        <div class="grid-wrap">
-            <asp:GridView ID="gvUser" runat="server" AutoGenerateColumns="False" CssClass="custom-grid" DataKeyNames="UserID" OnSelectedIndexChanged="gvUser_SelectedIndexChanged">
-                <Columns>
-                    <asp:BoundField DataField="UserID" HeaderText="UserID" />
-                    <asp:BoundField DataField="Username" HeaderText="Username" />
-                    <asp:BoundField DataField="UserAddress" HeaderText="UserAddress" />
-                   <asp:CommandField ShowSelectButton="True" SelectText="Select" HeaderText="Action" />
-                </Columns>
-            </asp:GridView>
-        </div>
-    </div>
 
+        <div class="list-card">
+            <div class="grid-wrap">
+                <asp:GridView ID="gvUsers" runat="server"
+                    AutoGenerateColumns="False"
+                    CssClass="custom-grid"
+                    GridLines="None"
+                    DataKeyNames="UserID"
+                    OnRowCommand="gvUsers_RowCommand">
+                    <Columns>
+                        <asp:BoundField DataField="UserID" HeaderText="UserID" />
+                        <asp:BoundField DataField="Username" HeaderText="Username" />
+                        <asp:BoundField DataField="UserAddress" HeaderText="UserAddress" />
+
+                        <asp:TemplateField HeaderText="Action">
+                            <ItemTemplate>
+                                <div class="grid-action-wrap">
+                                    <asp:LinkButton ID="lnkSelect" runat="server"
+                                        Text="Select"
+                                        CssClass="grid-btn grid-btn-select"
+                                        CommandName="SelectUser"
+                                        CommandArgument='<%# Eval("UserID") %>'
+                                        CausesValidation="false">
+                                    </asp:LinkButton>
+
+                                    <asp:LinkButton ID="lnkDelete" runat="server"
+                                        Text="Delete"
+                                        CssClass="grid-btn grid-btn-delete"
+                                        CommandName="DeleteUser"
+                                        CommandArgument='<%# Eval("UserID") %>'
+                                        CausesValidation="false"
+                                        OnClientClick="return confirm('Are you sure you want to delete this user? Related tickets will also be removed.');">
+                                    </asp:LinkButton>
+                                </div>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                    </Columns>
+                </asp:GridView>
+            </div>
+        </div>
+
+    </div>
 </asp:Content>

@@ -1,102 +1,52 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="TicketDetails.aspx.cs" Inherits="MovieTicketingSystem.TicketDetails" %>
+﻿<%@ Page Title="Ticket Details" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="TicketDetails.aspx.cs" Inherits="MovieTicketingSystem.TicketDetails" %>
 
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <title>Ticket Details</title>
+<asp:Content ID="HeadTicketDetails" ContentPlaceHolderID="HeadContent" runat="server">
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        html, body {
-            margin: 0;
-            padding: 0;
-            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-            background: #d9dde3;
-            color: #1f2937;
-            font-size: 13px;
-        }
-
         body {
+            background: #eef1f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             overflow-x: hidden;
         }
 
-        .page-container {
-            width: 100%;
-            min-height: 100vh;
-        }
-
-        /* ---------- NAVBAR ---------- */
-        .navbar {
-            background: #18254a;
-            color: white;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            padding: 0 14px 0 18px;
-        }
-
-        .nav-title {
-            font-size: 16px;
-            font-weight: 700;
-            margin-right: 18px;
-            white-space: nowrap;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            white-space: nowrap;
-            flex-wrap: nowrap;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: 500;
-            padding: 2px 4px;
-        }
-
-        .nav-links a:hover {
-            text-decoration: underline;
-        }
-
-        /* ---------- MAIN ---------- */
-        .main-content {
-            padding: 10px 18px 14px 18px;
+        .page-wrap {
+            padding: 7px 11px 4px 11px;
         }
 
         .section-title {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin: 2px 0 8px 0;
-        }
-
-        .section-bar {
-            width: 7px;
-            height: 30px;
-            background: #18254a;
-            border-radius: 4px;
-        }
-
-        .section-text {
-            font-size: 13px;
+            gap: 8px;
+            margin: 2px 0 7px 0;
+            font-size: 10px;
             font-weight: 800;
-            letter-spacing: 5px;
+            letter-spacing: 4px;
+            color: #27314a;
             text-transform: uppercase;
-            color: #18254a;
         }
 
-        /* ---------- FORM ---------- */
-        .form-grid {
+        .section-title::before {
+            content: "";
+            width: 5px;
+            height: 24px;
+            border-radius: 6px;
+            background: #27314a;
+            display: inline-block;
+        }
+
+        .card-box {
+            background: #f7f7f9;
+            border-radius: 18px;
+            padding: 10px 12px 9px 12px;
+            margin-bottom: 9px;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.03);
+        }
+
+        .form-row {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr;
-            gap: 8px 12px;
-            margin-bottom: 4px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+            align-items: end;
+            margin-bottom: 7px;
         }
 
         .field-group {
@@ -104,255 +54,298 @@
             flex-direction: column;
         }
 
-        .field-group label {
-            font-size: 12px;
+        .field-label {
+            font-size: 11px;
             font-weight: 700;
-            color: #2b3448;
-            margin-bottom: 3px;
+            color: #1f273d;
+            margin-bottom: 4px;
         }
 
-        .textbox {
+        .input-box,
+        .dropdown-box {
             width: 100%;
-            height: 36px;
-            border: 1px solid #c8cfd8;
-            border-radius: 14px;
-            background: #f1f3f6;
-            padding: 6px 12px;
-            font-size: 13px;
-            outline: none;
-        }
-
-        .textbox:focus {
-            border-color: #7c96f4;
-            background: #ffffff;
-        }
-
-        .button-row {
-            display: flex;
-            gap: 10px;
-            margin-top: 4px;
-            margin-bottom: 8px;
-        }
-
-        .btn {
-            border: none;
-            color: white;
-            font-size: 13px;
-            font-weight: 700;
-            height: 34px;
-            min-width: 92px;
+            height: 32px;
+            border: 1px solid #d5dbe7;
             border-radius: 13px;
-            cursor: pointer;
-            padding: 0 14px;
+            padding: 0 10px;
+            font-size: 12px;
+            background: #fff;
+            outline: none;
+            box-sizing: border-box;
         }
 
-        .btn-add { background: #57c248; }
-        .btn-update { background: #6488ee; }
-        .btn-delete { background: #f0514b; }
-        .btn-clear { background: #7f879a; }
+        .input-box:focus,
+        .dropdown-box:focus {
+            border-color: #6d87f5;
+            box-shadow: 0 0 0 2px rgba(109,135,245,0.10);
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        .main-btn {
+            min-width: 96px;
+            height: 32px;
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.07);
+        }
+
+        .main-btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.96;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #64b52d, #74c928);
+        }
+
+        .btn-update {
+            background: linear-gradient(135deg, #6f7ff1, #5c78f4);
+        }
+
+        .btn-clear {
+            background: linear-gradient(135deg, #7b8398, #6c7388);
+        }
 
         .message-label {
             display: block;
-            margin-top: 0;
-            margin-bottom: 6px;
-            font-size: 12px;
-            font-weight: 600;
-            color: #c62828;
-            min-height: 16px;
+            margin-top: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #c0392b;
         }
 
-        /* ---------- GRID ---------- */
-        .grid-wrapper {
-            margin-top: 2px;
+        .list-card {
+            background: linear-gradient(180deg, #f8f9fc 0%, #f4f6fa 100%);
+            border-radius: 20px;
+            padding: 8px 10px 10px 10px;
+            margin-bottom: 5px;
+            box-shadow: inset 0 0 0 1px rgba(28, 39, 74, 0.04);
         }
 
-        .ticket-grid {
+        .grid-wrap {
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(32, 42, 74, 0.05);
+        }
+
+        .custom-grid {
             width: 100%;
             border-collapse: separate;
             border-spacing: 0;
-            border-radius: 16px;
-            overflow: hidden;
+            table-layout: fixed;
         }
 
-        .ticket-grid th {
-            background: #18254a;
-            color: white;
+        .custom-grid th {
+            background: linear-gradient(135deg, #202a4a, #26345e);
+            color: #fff;
             text-align: left;
-            padding: 7px 10px;
-            font-size: 12px;
+            padding: 8px 9px;
+            font-size: 10px;
             font-weight: 800;
-            border-right: 1px solid rgba(255,255,255,0.15);
+            border-right: 1px solid rgba(255,255,255,0.08);
+            white-space: nowrap;
         }
 
-        .ticket-grid th:last-child {
+        .custom-grid th:first-child {
+            border-top-left-radius: 16px;
+        }
+
+        .custom-grid th:last-child {
+            border-top-right-radius: 16px;
             border-right: none;
         }
 
-        .ticket-grid td {
-            background: #efefef;
-            padding: 6px 10px;
-            font-size: 12px;
-            color: #2d3748;
-            border-right: 1px solid #c7ccd3;
-            border-bottom: 1px solid #d6dbe1;
+        .custom-grid td {
+            background: #fbfbfd;
+            color: #2c3448;
+            padding: 6px 9px;
+            font-size: 10px;
+            border-top: 1px solid #e6eaf2;
+            border-right: 1px solid #e6eaf2;
+            vertical-align: middle;
+            line-height: 1.1;
+            word-wrap: break-word;
         }
 
-        .ticket-grid td:last-child {
+        .custom-grid tr:nth-child(even) td {
+            background: #f6f8fc;
+        }
+
+        .custom-grid td:last-child {
             border-right: none;
         }
 
-        .select-link {
-            color: #3f73ff;
-            font-weight: 700;
-            font-size: 12px;
-            background: transparent;
+        .grid-action-wrap {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        .grid-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 54px;
+            height: 22px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 800;
+            text-decoration: none;
+            color: #fff !important;
             border: none;
             cursor: pointer;
+            padding: 0 8px;
+            transition: 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.07);
         }
 
-        .select-link:hover {
-            text-decoration: underline;
+        .grid-btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.95;
+            text-decoration: none;
         }
 
-        @media screen and (max-width: 1200px) {
-            .form-grid {
-                grid-template-columns: 1fr 1fr 1fr;
-            }
+        .grid-btn-select {
+            background: linear-gradient(135deg, #5f79ff, #7c93ff);
         }
 
-        @media screen and (max-width: 900px) {
-            .form-grid {
-                grid-template-columns: 1fr 1fr;
-            }
+        .grid-btn-delete {
+            background: linear-gradient(135deg, #df4a4a, #f26767);
         }
 
-        @media screen and (max-width: 700px) {
-            .form-grid {
+        @media (max-width: 1000px) {
+            .form-row {
                 grid-template-columns: 1fr;
             }
 
-            .button-row {
-                flex-wrap: wrap;
-            }
-
-            .navbar {
-                height: auto;
-                padding: 10px 14px;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 8px;
-            }
-
-            .nav-links {
+            .grid-action-wrap {
                 flex-wrap: wrap;
             }
         }
     </style>
-</head>
-<body>
-    <form id="form1" runat="server">
-        <div class="page-container">
+</asp:Content>
 
-            <div class="navbar">
-                <div class="nav-title">Movie Ticketing System</div>
-                <div class="nav-links">
-                    <a href="Dashboard.aspx">Dashboard</a>
-                    <a href="UserDetails.aspx">User</a>
-                    <a href="TheaterCityDetails.aspx">TheaterCity</a>
-                    <a href="ShowDetails.aspx">Show</a>
-                    <a href="MovieDetails.aspx">Movie</a>
-                    <a href="TicketDetails.aspx">Ticket</a>
-                    <a href="MovieGenreDetails.aspx">MovieGenre</a>
-                    <a href="ShowMovieHallDetails.aspx">ShowMovieHall</a>
-                    <a href="PricingPriceTypeShowDetails.aspx">PricingPriceTypeShow</a>
+<asp:Content ID="MainTicketDetails" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="page-wrap">
+
+        <div class="section-title">Ticket Details</div>
+
+        <div class="card-box">
+            <div class="form-row">
+                <div class="field-group">
+                    <label class="field-label">TicketID</label>
+                    <asp:TextBox ID="txtTicketID" runat="server" CssClass="input-box"></asp:TextBox>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">BookingTime</label>
+                    <asp:TextBox ID="txtBookingTime" runat="server" CssClass="input-box" placeholder="20-MAR-2026 06:30 PM"></asp:TextBox>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">TicketStatus</label>
+                    <asp:DropDownList ID="ddlTicketStatus" runat="server" CssClass="dropdown-box">
+                        <asp:ListItem Text="BOOKED" Value="BOOKED"></asp:ListItem>
+                        <asp:ListItem Text="CANCELLED" Value="CANCELLED"></asp:ListItem>
+                    </asp:DropDownList>
                 </div>
             </div>
 
-            <div class="main-content">
-                <div class="section-title">
-                    <div class="section-bar"></div>
-                    <div class="section-text">Ticket Details</div>
+            <div class="form-row">
+                <div class="field-group">
+                    <label class="field-label">PaymentStatus</label>
+                    <asp:DropDownList ID="ddlPaymentStatus" runat="server" CssClass="dropdown-box">
+                        <asp:ListItem Text="PAID" Value="PAID"></asp:ListItem>
+                        <asp:ListItem Text="PENDING" Value="PENDING"></asp:ListItem>
+                        <asp:ListItem Text="REFUNDED" Value="REFUNDED"></asp:ListItem>
+                    </asp:DropDownList>
                 </div>
 
-                <div class="form-grid">
-                    <div class="field-group">
-                        <label>TicketID</label>
-                        <asp:TextBox ID="txtTicketID" runat="server" CssClass="textbox"></asp:TextBox>
-                    </div>
-
-                    <div class="field-group">
-                        <label>BookingTime</label>
-                        <asp:TextBox ID="txtBookingTime" runat="server" CssClass="textbox" placeholder="YYYY-MM-DD"></asp:TextBox>
-                    </div>
-
-                    <div class="field-group">
-                        <label>TicketStatus</label>
-                        <asp:TextBox ID="txtTicketStatus" runat="server" CssClass="textbox"></asp:TextBox>
-                    </div>
-
-                    <div class="field-group">
-                        <label>PaymentStatus</label>
-                        <asp:TextBox ID="txtPaymentStatus" runat="server" CssClass="textbox"></asp:TextBox>
-                    </div>
-
-                    <div class="field-group">
-                        <label>ShowID</label>
-                        <asp:TextBox ID="txtShowID" runat="server" CssClass="textbox"></asp:TextBox>
-                    </div>
-
-                    <div class="field-group">
-                        <label>UserID</label>
-                        <asp:TextBox ID="txtUserID" runat="server" CssClass="textbox"></asp:TextBox>
-                    </div>
-
-                    <div class="field-group">
-                        <label>PriceID</label>
-                        <asp:TextBox ID="txtPriceID" runat="server" CssClass="textbox"></asp:TextBox>
-                    </div>
+                <div class="field-group">
+                    <label class="field-label">UserID</label>
+                    <asp:DropDownList ID="ddlUser" runat="server" CssClass="dropdown-box"></asp:DropDownList>
                 </div>
 
-                <div class="button-row">
-                    <asp:Button ID="btnAdd" runat="server" Text="Add" CssClass="btn btn-add" OnClick="btnAdd_Click" />
-                    <asp:Button ID="btnUpdate" runat="server" Text="Update" CssClass="btn btn-update" OnClick="btnUpdate_Click" />
-                    <asp:Button ID="btnDelete" runat="server" Text="Delete" CssClass="btn btn-delete" OnClick="btnDelete_Click" />
-                    <asp:Button ID="btnClear" runat="server" Text="Clear" CssClass="btn btn-clear" OnClick="btnClear_Click" CausesValidation="false" />
+                <div class="field-group">
+                    <label class="field-label">ShowID</label>
+                    <asp:DropDownList ID="ddlShow" runat="server" CssClass="dropdown-box"></asp:DropDownList>
                 </div>
+            </div>
 
-                <asp:Label ID="lblMessage" runat="server" CssClass="message-label"></asp:Label>
-
-                <div class="section-title">
-                    <div class="section-bar"></div>
-                    <div class="section-text">Ticket List</div>
+            <div class="form-row">
+                <div class="field-group">
+                    <label class="field-label">PriceID</label>
+                    <asp:DropDownList ID="ddlPrice" runat="server" CssClass="dropdown-box"></asp:DropDownList>
                 </div>
+                <div class="field-group"></div>
+                <div class="field-group"></div>
+            </div>
 
-                <div class="grid-wrapper">
-                    <asp:GridView ID="gvTicket" runat="server"
-                        AutoGenerateColumns="False"
-                        CssClass="ticket-grid"
-                        OnRowCommand="gvTicket_RowCommand">
-                        <Columns>
-                            <asp:BoundField DataField="TicketID" HeaderText="TicketID" />
-                            <asp:BoundField DataField="BookingTime" HeaderText="BookingTime" />
-                            <asp:BoundField DataField="TicketStatus" HeaderText="TicketStatus" />
-                            <asp:BoundField DataField="PaymentStatus" HeaderText="PaymentStatus" />
-                            <asp:BoundField DataField="ShowID" HeaderText="ShowID" />
-                            <asp:BoundField DataField="UserID" HeaderText="UserID" />
-                            <asp:BoundField DataField="PriceID" HeaderText="PriceID" />
-                            <asp:TemplateField HeaderText="Action">
-                                <ItemTemplate>
-                                    <asp:Button ID="btnSelect" runat="server"
+            <div class="btn-row">
+                <asp:Button ID="btnAdd" runat="server" Text="Add" CssClass="main-btn btn-add" OnClick="btnAdd_Click" />
+                <asp:Button ID="btnUpdate" runat="server" Text="Update" CssClass="main-btn btn-update" OnClick="btnUpdate_Click" />
+                <asp:Button ID="btnClear" runat="server" Text="Clear" CssClass="main-btn btn-clear" OnClick="btnClear_Click" CausesValidation="false" />
+            </div>
+
+            <asp:Label ID="lblMessage" runat="server" CssClass="message-label"></asp:Label>
+        </div>
+
+        <div class="section-title">Ticket List</div>
+
+        <div class="list-card">
+            <div class="grid-wrap">
+                <asp:GridView ID="gvTickets" runat="server"
+                    AutoGenerateColumns="False"
+                    CssClass="custom-grid"
+                    GridLines="None"
+                    DataKeyNames="TicketID"
+                    OnRowCommand="gvTickets_RowCommand">
+                    <Columns>
+                        <asp:BoundField DataField="TicketID" HeaderText="TicketID" />
+                        <asp:BoundField DataField="BookingTimeText" HeaderText="BookingTime" />
+                        <asp:BoundField DataField="TicketStatus" HeaderText="TicketStatus" />
+                        <asp:BoundField DataField="PaymentStatus" HeaderText="PaymentStatus" />
+                        <asp:BoundField DataField="UserDisplay" HeaderText="User" />
+                        <asp:BoundField DataField="ShowDisplay" HeaderText="Show" />
+                        <asp:BoundField DataField="PriceDisplay" HeaderText="PriceID" />
+
+                        <asp:TemplateField HeaderText="Action">
+                            <ItemTemplate>
+                                <div class="grid-action-wrap">
+                                    <asp:LinkButton ID="lnkSelect" runat="server"
                                         Text="Select"
+                                        CssClass="grid-btn grid-btn-select"
                                         CommandName="SelectRow"
                                         CommandArgument='<%# Eval("TicketID") %>'
-                                        CssClass="select-link" />
-                                </ItemTemplate>
-                            </asp:TemplateField>
-                        </Columns>
-                    </asp:GridView>
-                </div>
-            </div>
+                                        CausesValidation="false"></asp:LinkButton>
 
+                                    <asp:LinkButton ID="lnkDelete" runat="server"
+                                        Text="Delete"
+                                        CssClass="grid-btn grid-btn-delete"
+                                        CommandName="DeleteRow"
+                                        CommandArgument='<%# Eval("TicketID") %>'
+                                        CausesValidation="false"
+                                        OnClientClick="return confirm('Are you sure you want to delete this ticket?');">
+                                    </asp:LinkButton>
+                                </div>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                    </Columns>
+                </asp:GridView>
+            </div>
         </div>
-    </form>
-</body>
-</html>
+
+    </div>
+</asp:Content>

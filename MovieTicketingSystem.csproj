@@ -160,8 +160,7 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="MovieDetails.aspx" />
-    <Content Include="MovieGenreDetails.aspx" />
-    <Content Include="PricingPriceTypeShowDetails.aspx" />
+    <Content Include="MovieTheaterCityHallOccupancyPerformer.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -223,12 +222,13 @@
     <Content Include="Scripts\WebForms\WebForms.js" />
     <Content Include="Scripts\WebForms\WebParts.js" />
     <Content Include="Scripts\WebForms\WebUIValidation.js" />
-    <Content Include="ShowDetails.aspx" />
-    <Content Include="ShowMovieHallDetails.aspx" />
+    <Content Include="ShowtimesDetails.aspx" />
     <Content Include="Site.Master" />
-    <Content Include="TheaterCityDetails.aspx" />
+    <Content Include="TheaterCityHallDetails.aspx" />
+    <Content Include="TheaterCityHallMovie.aspx" />
     <Content Include="TicketDetails.aspx" />
     <Content Include="UserDetails.aspx" />
+    <Content Include="UserTicket.aspx" />
     <Content Include="ViewSwitcher.ascx" />
     <Content Include="Web.config" />
     <Content Include="Bundle.config" />
@@ -275,34 +275,20 @@
     <Compile Include="MovieDetails.aspx.designer.cs">
       <DependentUpon>MovieDetails.aspx</DependentUpon>
     </Compile>
-    <Compile Include="MovieGenreDetails.aspx.cs">
-      <DependentUpon>MovieGenreDetails.aspx</DependentUpon>
+    <Compile Include="MovieTheaterCityHallOccupancyPerformer.aspx.cs">
+      <DependentUpon>MovieTheaterCityHallOccupancyPerformer.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="MovieGenreDetails.aspx.designer.cs">
-      <DependentUpon>MovieGenreDetails.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="PricingPriceTypeShowDetails.aspx.cs">
-      <DependentUpon>PricingPriceTypeShowDetails.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="PricingPriceTypeShowDetails.aspx.designer.cs">
-      <DependentUpon>PricingPriceTypeShowDetails.aspx</DependentUpon>
+    <Compile Include="MovieTheaterCityHallOccupancyPerformer.aspx.designer.cs">
+      <DependentUpon>MovieTheaterCityHallOccupancyPerformer.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ShowDetails.aspx.cs">
-      <DependentUpon>ShowDetails.aspx</DependentUpon>
+    <Compile Include="ShowtimesDetails.aspx.cs">
+      <DependentUpon>ShowtimesDetails.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="ShowDetails.aspx.designer.cs">
-      <DependentUpon>ShowDetails.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ShowMovieHallDetails.aspx.cs">
-      <DependentUpon>ShowMovieHallDetails.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ShowMovieHallDetails.aspx.designer.cs">
-      <DependentUpon>ShowMovieHallDetails.aspx</DependentUpon>
+    <Compile Include="ShowtimesDetails.aspx.designer.cs">
+      <DependentUpon>ShowtimesDetails.aspx</DependentUpon>
     </Compile>
     <Compile Include="Site.Master.cs">
       <DependentUpon>Site.Master</DependentUpon>
@@ -318,12 +304,19 @@
     <Compile Include="Site.Mobile.Master.designer.cs">
       <DependentUpon>Site.Mobile.Master</DependentUpon>
     </Compile>
-    <Compile Include="TheaterCityDetails.aspx.cs">
-      <DependentUpon>TheaterCityDetails.aspx</DependentUpon>
+    <Compile Include="TheaterCityHallDetails.aspx.cs">
+      <DependentUpon>TheaterCityHallDetails.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="TheaterCityDetails.aspx.designer.cs">
-      <DependentUpon>TheaterCityDetails.aspx</DependentUpon>
+    <Compile Include="TheaterCityHallDetails.aspx.designer.cs">
+      <DependentUpon>TheaterCityHallDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TheaterCityHallMovie.aspx.cs">
+      <DependentUpon>TheaterCityHallMovie.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TheaterCityHallMovie.aspx.designer.cs">
+      <DependentUpon>TheaterCityHallMovie.aspx</DependentUpon>
     </Compile>
     <Compile Include="TicketDetails.aspx.cs">
       <DependentUpon>TicketDetails.aspx</DependentUpon>
@@ -338,6 +331,13 @@
     </Compile>
     <Compile Include="UserDetails.aspx.designer.cs">
       <DependentUpon>UserDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UserTicket.aspx.cs">
+      <DependentUpon>UserTicket.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserTicket.aspx.designer.cs">
+      <DependentUpon>UserTicket.aspx</DependentUpon>
     </Compile>
     <Compile Include="ViewSwitcher.ascx.cs">
       <DependentUpon>ViewSwitcher.ascx</DependentUpon>

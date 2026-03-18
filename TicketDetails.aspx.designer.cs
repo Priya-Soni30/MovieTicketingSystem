@@ -15,15 +15,6 @@ namespace MovieTicketingSystem
     {
 
         /// <summary>
-        /// form1 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlForm form1;
-
-        /// <summary>
         /// txtTicketID control.
         /// </summary>
         /// <remarks>
@@ -42,49 +33,49 @@ namespace MovieTicketingSystem
         protected global::System.Web.UI.WebControls.TextBox txtBookingTime;
 
         /// <summary>
-        /// txtTicketStatus control.
+        /// ddlTicketStatus control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtTicketStatus;
+        protected global::System.Web.UI.WebControls.DropDownList ddlTicketStatus;
 
         /// <summary>
-        /// txtPaymentStatus control.
+        /// ddlPaymentStatus control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtPaymentStatus;
+        protected global::System.Web.UI.WebControls.DropDownList ddlPaymentStatus;
 
         /// <summary>
-        /// txtShowID control.
+        /// ddlUser control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtShowID;
+        protected global::System.Web.UI.WebControls.DropDownList ddlUser;
 
         /// <summary>
-        /// txtUserID control.
+        /// ddlShow control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtUserID;
+        protected global::System.Web.UI.WebControls.DropDownList ddlShow;
 
         /// <summary>
-        /// txtPriceID control.
+        /// ddlPrice control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtPriceID;
+        protected global::System.Web.UI.WebControls.DropDownList ddlPrice;
 
         /// <summary>
         /// btnAdd control.
@@ -105,15 +96,6 @@ namespace MovieTicketingSystem
         protected global::System.Web.UI.WebControls.Button btnUpdate;
 
         /// <summary>
-        /// btnDelete control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnDelete;
-
-        /// <summary>
         /// btnClear control.
         /// </summary>
         /// <remarks>
@@ -132,12 +114,12 @@ namespace MovieTicketingSystem
         protected global::System.Web.UI.WebControls.Label lblMessage;
 
         /// <summary>
-        /// gvTicket control.
+        /// gvTickets control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView gvTicket;
+        protected global::System.Web.UI.WebControls.GridView gvTickets;
     }
 }

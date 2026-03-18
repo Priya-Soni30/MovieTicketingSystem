@@ -11,53 +11,35 @@ namespace MovieTicketingSystem
 {
 
 
-    public partial class ShowMovieHallDetails
+    public partial class TheaterCityHallDetails
     {
 
         /// <summary>
-        /// form1 control.
+        /// ddlCity control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlForm form1;
+        protected global::System.Web.UI.WebControls.DropDownList ddlCity;
 
         /// <summary>
-        /// txtShowID control.
+        /// txtTheaterID control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtShowID;
+        protected global::System.Web.UI.WebControls.TextBox txtTheaterID;
 
         /// <summary>
-        /// txtShowDate control.
+        /// txtTheaterName control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtShowDate;
-
-        /// <summary>
-        /// txtShowTime control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtShowTime;
-
-        /// <summary>
-        /// txtMovieID control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtMovieID;
+        protected global::System.Web.UI.WebControls.TextBox txtTheaterName;
 
         /// <summary>
         /// txtHallID control.
@@ -67,6 +49,24 @@ namespace MovieTicketingSystem
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtHallID;
+
+        /// <summary>
+        /// txtHallName control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtHallName;
+
+        /// <summary>
+        /// txtHallCapacity control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtHallCapacity;
 
         /// <summary>
         /// btnAdd control.
@@ -87,15 +87,6 @@ namespace MovieTicketingSystem
         protected global::System.Web.UI.WebControls.Button btnUpdate;
 
         /// <summary>
-        /// btnDelete control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnDelete;
-
-        /// <summary>
         /// btnClear control.
         /// </summary>
         /// <remarks>
@@ -114,12 +105,12 @@ namespace MovieTicketingSystem
         protected global::System.Web.UI.WebControls.Label lblMessage;
 
         /// <summary>
-        /// gvShowMovieHall control.
+        /// gvTheaterCityHall control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView gvShowMovieHall;
+        protected global::System.Web.UI.WebControls.GridView gvTheaterCityHall;
     }
 }

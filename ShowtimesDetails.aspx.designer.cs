@@ -11,35 +11,53 @@ namespace MovieTicketingSystem
 {
 
 
-    public partial class MovieGenreDetails
+    public partial class ShowtimesDetails
     {
 
         /// <summary>
-        /// form1 control.
+        /// txtShowID control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlForm form1;
+        protected global::System.Web.UI.WebControls.TextBox txtShowID;
 
         /// <summary>
-        /// txtMovieID control.
+        /// txtShowDate control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtMovieID;
+        protected global::System.Web.UI.WebControls.TextBox txtShowDate;
 
         /// <summary>
-        /// txtGenreID control.
+        /// txtShowTime control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtGenreID;
+        protected global::System.Web.UI.WebControls.TextBox txtShowTime;
+
+        /// <summary>
+        /// ddlMovie control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlMovie;
+
+        /// <summary>
+        /// ddlHall control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlHall;
 
         /// <summary>
         /// btnAdd control.
@@ -60,15 +78,6 @@ namespace MovieTicketingSystem
         protected global::System.Web.UI.WebControls.Button btnUpdate;
 
         /// <summary>
-        /// btnDelete control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnDelete;
-
-        /// <summary>
         /// btnClear control.
         /// </summary>
         /// <remarks>
@@ -87,12 +96,12 @@ namespace MovieTicketingSystem
         protected global::System.Web.UI.WebControls.Label lblMessage;
 
         /// <summary>
-        /// gvMovieGenre control.
+        /// gvShowtimes control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView gvMovieGenre;
+        protected global::System.Web.UI.WebControls.GridView gvShowtimes;
     }
 }
